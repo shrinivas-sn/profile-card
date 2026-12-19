@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Shrinivas Nemagoudar — developer and open-source contributor building AI applications, APIs, and workflow automation.">
+  <title>Shrinivas Nemagoudar — Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #ffffff;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d8dee8;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --highlight: #2563eb;
+      --shadow: 0 20px 56px rgb(17 24 39 / 8%);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b0d12;
+      --surface: #141821;
+      --ink: #f3f4f6;
+      --muted: #b7c0ce;
+      --line: #343c4b;
+      --accent: #83b1ff;
+      --accent-soft: #1b2a43;
+      --highlight: #83b1ff;
+      --shadow: 0 20px 56px rgb(0 0 0 / 32%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(18px, 4.5vw, 64px);
+      background: var(--page);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .topbar {
+      width: min(1060px, 100%);
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .theme-toggle {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+      padding: 10px 15px;
+      cursor: pointer;
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-toggle:focus-visible, .skill:focus-visible, a:focus-visible {
+      outline: 3px solid var(--highlight);
+      outline-offset: 3px;
+    }
+    main {
+      width: min(1060px, 100%);
+      margin: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.76fr) 1.7fr;
+      min-height: 360px;
+      border-bottom: 1px solid var(--line);
+    }
+    .portrait-wrap {
+      padding: 28px;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+    }
+    .portrait {
+      width: min(100%, 270px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 38%;
+      border-radius: 50%;
+      border: 7px solid var(--surface);
+    }
+    .intro-copy {
+      padding: clamp(28px, 5.2vw, 62px);
+      align-self: center;
+    }
+    h1 {
+      margin: 0;
+      font: 650 clamp(2.5rem, 6vw, 4.8rem)/1.02 Arial, Helvetica, sans-serif;
+      letter-spacing: -0.045em;
+    }
+    .role {
+      margin: 18px 0 0;
+      max-width: 610px;
+      color: var(--accent);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 650;
+      line-height: 1.45;
+    }
+    .summary {
+      max-width: 590px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin: 14px 0 0;
+    }
+    .contact {
+      display: inline-flex;
+      margin-top: 23px;
+      color: var(--ink);
+      text-decoration-color: var(--highlight);
+      text-underline-offset: 4px;
+    }
+    .details {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    .skills, .work { padding: clamp(25px, 4vw, 42px); }
+    .skills { border-right: 1px solid var(--line); }
+    h2 {
+      margin: 0 0 19px;
+      font: 650 1.4rem/1.2 Arial, Helvetica, sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .skill-list { display: grid; gap: 9px; }
+    .skill {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      padding: 14px 15px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .skill:hover, .skill[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .skill-count { color: var(--muted); font-size: 0.84rem; white-space: nowrap; }
+    .work-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 19px;
+    }
+    .work-heading h2 { margin: 0; }
+    .work-count { color: var(--muted); font-size: 0.85rem; }
+    .project-list { display: grid; }
+    .project {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .project:first-child { border-top: 0; padding-top: 0; }
+    .project h3 { margin: 0; font-size: 1rem; font-weight: 650; }
+    .project p { margin: 7px 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+    .project .stack { color: var(--accent); font-size: 0.8rem; margin-top: 9px; }
+    .recognition {
+      border-top: 1px solid var(--line);
+      padding: 17px clamp(25px, 4vw, 42px);
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .recognition strong { color: var(--ink); font-weight: 650; }
+    @media (max-width: 680px) {
+      body { padding: 16px; }
+      .topbar { margin-bottom: 12px; }
+      .intro { grid-template-columns: 1fr; }
+      .portrait-wrap { padding: 24px; }
+      .portrait { width: 170px; }
+      .intro-copy { padding: 28px 24px 32px; }
+      .details { grid-template-columns: 1fr; }
+      .skills { border-right: 0; border-bottom: 1px solid var(--line); }
+      .skills, .work { padding: 26px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <span aria-hidden="true" id="theme-icon">◐</span><span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="name">
+      <div class="portrait-wrap"><img class="portrait" src="photo.jpg" alt="Portrait of Shrinivas Nemagoudar" width="270" height="270"></div>
+      <div class="intro-copy">
+        <h1 id="name">Shrinivas<br>Nemagoudar</h1>
+        <p class="role">Developer &amp; open-source contributor</p>
+        <p class="summary">Building AI applications, APIs, and workflow automation. I create agent workflows that take repeated engineering tasks from code review through testing and deployment.</p>
+        <a class="contact" href="mailto:contact@shrinivasn.com">contact@shrinivasn.com</a>
+      </div>
+    </section>
+    <div class="details">
+      <section class="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical skills</h2>
+        <div class="skill-list" role="group" aria-label="Choose a skill to view related projects">
+          <button class="skill" type="button" data-skill="javascript" aria-pressed="true"><span>JavaScript</span><span class="skill-count">2 projects</span></button>
+          <button class="skill" type="button" data-skill="rag-mcp" aria-pressed="false"><span>RAG and MCP servers</span><span class="skill-count">2 projects</span></button>
+          <button class="skill" type="button" data-skill="cicd" aria-pressed="false"><span>CI/CD automation</span><span class="skill-count">2 projects</span></button>
+        </div>
+      </section>
+      <section class="work" aria-labelledby="work-heading">
+        <div class="work-heading"><h2 id="work-heading">Selected projects</h2><span class="work-count" id="work-count" aria-live="polite">2 projects</span></div>
+        <div class="project-list" id="project-list" aria-live="polite"></div>
+      </section>
+    </div>
+    <div class="recognition"><strong>#4 of 10,000+ contributors</strong> at Open Source Connect India 2026 · 280+ merged pull requests across 13 projects</div>
+  </main>
+  <script>
+    const projectsBySkill = {
+      javascript: [
+        { title: "adapter-ingestion", description: "An npm package that keeps apps supplied with fresh records from APIs, CSV files, feeds, and HTML pages. Used in two of my other projects.", stack: "npm · 2.5K+ downloads" },
+        { title: "India Open Data APIs", description: "An agent pipeline built and shipped 24 live REST APIs on Indian public data, including mandi prices, air quality, and railway stations.", stack: "24 live APIs · 7 merged into public-apis" }
+      ],
+      "rag-mcp": [
+        { title: "Rag Engine", description: "A multi-tenant RAG API that answers from company files and web pages, cites sources, and says when documents do not contain the answer.", stack: "Python · FastAPI · Google Cloud · 90% correct across 21 hard questions" },
+        { title: "Kannada Typing Engine", description: "An offline English-to-Kannada typing engine published as a community plugin in Anthropic’s Claude directory.", stack: "MCP · 87.3% first-suggestion accuracy" }
+      ],
+      cicd: [
+        { title: "India Open Data APIs", description: "An AI agent pipeline handles research, validation, building, testing, deployment, and search performance. The Mandi API syncs prices daily with GitHub Actions.", stack: "GitHub Actions · 24 live APIs" },
+        { title: "Rag Engine", description: "Automated checks and versioned releases support quick rollback to the previous version.", stack: "459 automated checks · versioned releases" }
+      ]
+    };
+    const projectList = document.querySelector("#project-list");
+    const workCount = document.querySelector("#work-count");
+    function showProjects(skill) {
+      const projects = projectsBySkill[skill];
+      projectList.replaceChildren(...projects.map((project) => {
+        const article = document.createElement("article");
+        article.className = "project";
+        const title = document.createElement("h3");
+        title.textContent = project.title;
+        const description = document.createElement("p");
+        description.textContent = project.description;
+        const stack = document.createElement("p");
+        stack.className = "stack";
+        stack.textContent = project.stack;
+        article.append(title, description, stack);
+        return article;
+      }));
+      workCount.textContent = `${projects.length} projects`;
+    }
+    document.querySelectorAll(".skill").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".skill").forEach((skillButton) => skillButton.setAttribute("aria-pressed", String(skillButton === button)));
+        showProjects(button.dataset.skill);
+      });
+    });
+    const root = document.documentElement;
+    const themeToggle = document.querySelector("#theme-toggle");
+    function setTheme(theme) {
+      const dark = theme === "dark";
+      root.dataset.theme = dark ? "dark" : "light";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} mode`);
+      document.querySelector("#theme-label").textContent = dark ? "Light mode" : "Dark mode";
+      document.querySelector("#theme-icon").textContent = dark ? "☼" : "◐";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#0b0d12" : "#ffffff";
+      try { localStorage.setItem("profile-theme", theme); } catch { /* Theme still works without persistence. */ }
+    }
+    let savedTheme = "light";
+    try { savedTheme = localStorage.getItem("profile-theme") || "light"; } catch { /* Storage may be disabled for local files. */ }
+    setTheme(savedTheme);
+    themeToggle.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+    showProjects("javascript");
+  </script>
+</body>
+</html>
